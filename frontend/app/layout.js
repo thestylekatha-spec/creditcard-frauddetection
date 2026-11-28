@@ -3,7 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata = {
-  title: "Credit Card Fraud Detection",
+  title: "Fraud Sense",
   description: "Machine-learning based credit card fraud detection web application.",
 };
 

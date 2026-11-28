@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -16,7 +15,6 @@ export default function Navbar() {
     <header className="nav">
       <div className="container nav-inner">
         <Link href="/dashboard" className="brand" onClick={() => setOpen(false)}>
-          <Image src="/fraudguard-mark.svg" alt="" width={36} height={36} />
           <span>Credit Card Fraud Detection</span>
         </Link>
         <button className="burger" aria-label="Menu" onClick={() => setOpen(!open)}>☰</button>
