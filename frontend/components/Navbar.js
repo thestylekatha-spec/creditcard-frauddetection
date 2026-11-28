@@ -15,7 +15,7 @@ export default function Navbar() {
     <header className="nav">
       <div className="container nav-inner">
         <Link href="/dashboard" className="brand" onClick={() => setOpen(false)}>
-          <span>Credit Card Fraud Detection</span>
+          <span>Fraud Sense</span>
         </Link>
         <button className="burger" aria-label="Menu" onClick={() => setOpen(!open)}>☰</button>
         <nav className={open ? "links open" : "links"}>

@@ -226,6 +226,7 @@ def register():
         return jsonify(error="An account with this email already exists"), 409
 
     session.clear()
+    session.permanent = False
     session["user_id"] = cur.lastrowid
     return jsonify(ok=True, name=data["name"], email=data["email"]), 201
 
@@ -243,6 +244,7 @@ def login():
         return jsonify(error="Email or password is incorrect"), 401
 
     session.clear()
+    session.permanent = False
     session["user_id"] = user["id"]
     return jsonify(ok=True, name=user["name"], email=user["email"])
 

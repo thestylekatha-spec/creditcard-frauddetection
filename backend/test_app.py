@@ -64,6 +64,7 @@ def test_register_login_and_logout(client):
     assert registered.status_code == 201
     cookie = registered.headers["Set-Cookie"].lower()
     assert "httponly" in cookie and "samesite=lax" in cookie
+    assert "expires=" not in cookie and "max-age=" not in cookie
     assert registered.get_json()["email"] == "ada@example.com"
     assert client.get("/api/auth/me").get_json() == {
         "authenticated": True, "name": "Ada Lovelace", "email": "ada@example.com"}
@@ -74,6 +75,8 @@ def test_register_login_and_logout(client):
     logged_in = client.post("/api/auth/login", json={
         "email": "ada@example.com", "password": "safe-password-123"})
     assert logged_in.status_code == 200
+    login_cookie = logged_in.headers["Set-Cookie"].lower()
+    assert "expires=" not in login_cookie and "max-age=" not in login_cookie
     assert client.get("/api/auth/me").get_json()["authenticated"] is True
 
     client.post("/api/auth/logout")

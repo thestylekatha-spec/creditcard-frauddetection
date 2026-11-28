@@ -43,7 +43,7 @@ export default function AuthForm({ mode }) {
           {isRegister ? "Use your name and email to create an account." : "Enter your email and password to continue."}
         </p>
 
-        <form onSubmit={onSubmit} className="auth-form">
+        <form onSubmit={onSubmit} className="auth-form" autoComplete="off">
           {isRegister && (
             <label className="field">
               <span>Name</span>
@@ -54,13 +54,13 @@ export default function AuthForm({ mode }) {
           )}
           <label className="field">
             <span>Email</span>
-            <input type="email" autoComplete="email" name="email" value={form.email}
+            <input type="email" autoComplete="off" name="email" value={form.email}
               onChange={update("email")} required maxLength={254} />
             {fieldErrors.email && <small className="err">{fieldErrors.email}</small>}
           </label>
           <label className="field">
             <span>Password</span>
-            <input type="password" autoComplete={isRegister ? "new-password" : "current-password"}
+            <input type="password" autoComplete="off"
               name="password" value={form.password} onChange={update("password")} required
               minLength={8} maxLength={128} />
             {isRegister && <small className="muted">Use at least 8 characters.</small>}
